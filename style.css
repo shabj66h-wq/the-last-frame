@@ -1,0 +1,405 @@
+/* ===========================
+   THE LAST FRAME
+   Final Festival Edition
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    background:#000;
+
+    font-family:Tahoma,sans-serif;
+
+}
+
+/* ---------- صفحه شروع ---------- */
+
+#startScreen{
+
+    position:fixed;
+    inset:0;
+
+    background:#000;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    z-index:100;
+
+    transition:1s;
+
+}
+
+#dot{
+
+    width:14px;
+    height:14px;
+
+    border-radius:50%;
+
+    background:#ffd56a;
+
+    box-shadow:
+
+    0 0 12px #ffd56a,
+    0 0 28px rgba(255,215,110,.6);
+
+    animation:pulse 1.6s infinite;
+
+}
+
+#startScreen p{
+
+    margin-top:20px;
+
+    color:white;
+
+    font-size:21px;
+
+    letter-spacing:.5px;
+
+}
+
+/* ---------- نور ---------- */
+
+#beam{
+
+    position:absolute;
+
+    top:50%;
+
+    left:-6%;
+
+    width:75vw;
+
+    height:24vh;
+
+    opacity:0;
+
+    z-index:2;
+
+    background:linear-gradient(
+
+        90deg,
+
+        rgba(255,230,170,.95),
+
+        rgba(255,215,120,.45),
+
+        rgba(255,215,120,0)
+
+    );
+
+    clip-path:polygon(
+
+    0% 45%,
+    0% 55%,
+    100% 100%,
+    100% 0%
+
+    );
+
+    transform:translateY(-50%);
+
+    filter:blur(12px);
+
+    transition:1.6s;
+
+}
+
+/* ---------- گرد و غبار ---------- */
+
+#particles{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:4;
+
+}
+
+.dust{
+
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    border-radius:50%;
+
+    background:#ffe3a0;
+
+    box-shadow:
+
+    0 0 6px rgba(255,220,140,.8);
+
+    animation:floatDust linear infinite;
+
+}
+
+/* ---------- پوستر ---------- */
+
+#poster{
+
+    position:absolute;
+
+    left:70%;
+    top:50%;
+
+    transform:
+    translate(-50%,-50%)
+    scale(.95);
+
+    width:330px;
+
+    max-width:42vw;
+
+    opacity:0;
+
+    transition:2s;
+
+    z-index:8;
+
+    box-shadow:
+
+    0 0 30px rgba(255,215,120,.18);
+
+}
+
+/* ---------- متن ---------- */
+
+#text1,
+#text2{
+
+    position:absolute;
+
+    width:100%;
+
+    text-align:center;
+
+    color:#f3d48a;
+
+    opacity:0;
+
+    transition:1.8s;
+
+    z-index:12;
+
+    text-shadow:
+
+    0 0 12px rgba(255,220,120,.45);
+
+}
+
+#text1{
+
+    bottom:18%;
+
+    font-size:34px;
+
+}
+
+#text2{
+
+    bottom:11%;
+
+    font-size:30px;
+
+}
+
+/* ---------- لوگو ---------- */
+
+#logoStage{
+
+    position:fixed;
+
+    right:35px;
+    bottom:28px;
+
+    opacity:0;
+
+    transition:2s;
+
+    z-index:15;
+
+}
+
+#logo{
+
+    width:95px;
+
+    filter:
+
+    drop-shadow(
+
+    0 0 10px
+
+    rgba(255,215,120,.35)
+
+    );
+
+}
+
+/* ---------- انیمیشن ---------- */
+
+@keyframes pulse{
+
+0%,100%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.3);
+
+}
+
+}
+
+@keyframes breathe{
+
+0%,100%{
+
+opacity:.75;
+
+}
+
+50%{
+
+opacity:1;
+
+}
+
+}
+
+@keyframes floatDust{
+
+0%{
+
+transform:
+
+translateY(0);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+
+translateY(-120px)
+
+translateX(40px);
+
+opacity:0;
+
+}
+
+}
+/* ==========================
+   MOBILE VERSION
+========================== */
+
+@media screen and (max-width:768px){
+
+    /* نور */
+
+    #beam{
+
+        width:100vw;
+        height:18vh;
+
+        left:-18%;
+
+    }
+
+
+    /* پوستر */
+
+    #poster{
+
+        width:72vw;
+
+        left:50%;
+
+        top:42%;
+
+    }
+
+
+    /* متن */
+
+    #text1{
+
+        font-size:26px;
+
+        bottom:20%;
+
+    }
+
+    #text2{
+
+        font-size:22px;
+
+        bottom:14%;
+
+    }
+
+
+    /* لوگو */
+
+    #logo{
+
+        width:72px;
+
+    }
+
+    #logoStage{
+
+        right:18px;
+
+        bottom:18px;
+
+    }
+
+
+    /* صفحه شروع */
+
+    #startScreen p{
+
+        font-size:18px;
+
+        padding:0 25px;
+
+        text-align:center;
+
+    }
+
+}
